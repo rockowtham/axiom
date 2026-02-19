@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --axiom-bg: #0D1117;
+  --axiom-panel: #161B22;
+  --axiom-border: rgba(255, 255, 255, 0.08);
+  --axiom-text: #E6EDF3;
+  --axiom-text-secondary: #8B949E;
+  --axiom-text-muted: #484F58;
+  --axiom-accent: #2F81F7;
+  --axiom-positive: #3FB950;
+  --axiom-negative: #F85149;
+  --axiom-warning: #D29922;
+}
+
+.light {
+  --axiom-bg: #FFFFFF;
+  --axiom-panel: #F6F8FA;
+  --axiom-border: #D0D7DE;
+  --axiom-text: #1F2328;
+  --axiom-text-secondary: #656D76;
+  --axiom-accent: #0969DA;
+}
+
+.midnight {
+  --axiom-bg: #060910;
+  --axiom-panel: #0E1420;
+  --axiom-accent: #58A6FF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Geist', 'Space Grotesk', system-ui, sans-serif;
+  background: var(--axiom-bg);
+  color: var(--axiom-text);
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.drag {
+  -webkit-app-region: drag;
+}
+
+/* Atmospheric bokeh for main workspace */
+.workspace-bokeh {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.04;
+}
+.workspace-bokeh--tr {
+  top: 0;
+  right: 0;
+  width: 400px;
+  height: 400px;
+  background: rgba(0, 255, 100, 1);
+}
+.workspace-bokeh--bl {
+  bottom: 0;
+  left: 0;
+  width: 350px;
+  height: 350px;
+  background: rgba(180, 0, 255, 1);
+}
+.workspace-bokeh--center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 50, 150, 1);
+  opacity: 0.03;
+}

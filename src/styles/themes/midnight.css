@@ -1,0 +1,11 @@
+.theme-midnight {
+  --axiom-bg: #060910;
+  --axiom-panel: #0E1420;
+  --axiom-border: rgba(255, 255, 255, 0.06);
+  --axiom-text: #E6EDF3;
+  --axiom-text-secondary: #8B949E;
+  --axiom-accent: #58A6FF;
+  --axiom-positive: #3FB950;
+  --axiom-negative: #F85149;
+  --axiom-warning: #D29922;
+}

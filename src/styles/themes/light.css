@@ -1,0 +1,11 @@
+.theme-light {
+  --axiom-bg: #FFFFFF;
+  --axiom-panel: #F6F8FA;
+  --axiom-border: #D0D7DE;
+  --axiom-text: #1F2328;
+  --axiom-text-secondary: #656D76;
+  --axiom-accent: #0969DA;
+  --axiom-positive: #1a7f37;
+  --axiom-negative: #cf222e;
+  --axiom-warning: #9a6700;
+}

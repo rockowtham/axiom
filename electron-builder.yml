@@ -1,0 +1,16 @@
+appId: com.axiom.platform
+productName: AXIOM
+copyright: "© 2025 AXIOM Platform"
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - python/**/*
+win:
+  icon: assets/axiom-icon-256.png
+mac:
+  icon: assets/axiom-icon-512.png
+  category: public.app-category.productivity
+linux:
+  icon: assets/axiom-icon-512.png

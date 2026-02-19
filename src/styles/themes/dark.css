@@ -1,0 +1,12 @@
+.theme-dark {
+  --axiom-bg: #0D1117;
+  --axiom-panel: #161B22;
+  --axiom-border: rgba(255, 255, 255, 0.08);
+  --axiom-text: #E6EDF3;
+  --axiom-text-secondary: #8B949E;
+  --axiom-text-muted: #484F58;
+  --axiom-accent: #2F81F7;
+  --axiom-positive: #3FB950;
+  --axiom-negative: #F85149;
+  --axiom-warning: #D29922;
+}
