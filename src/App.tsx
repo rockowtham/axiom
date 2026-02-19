@@ -19,6 +19,9 @@ import { ConsolePanel } from '@/components/panels/ConsolePanel'
 import { NewsPanel } from '@/components/panels/NewsPanel'
 import { LearnPanel } from '@/components/panels/LearnPanel'
 import { StocksPanel } from '@/components/panels/StocksPanel/StocksPanel'
+import { RedisPanel } from '@/components/panels/RedisPanel/RedisPanel'
+import { SettingsProvider, useSettings } from '@/contexts/SettingsContext'
+import { SettingsModal } from '@/components/settings/SettingsModal'
 
 const PANEL_ROUTES: { path: string; panel: PanelId; Component: React.ComponentType }[] = [
   { path: 'runs', panel: 'runs', Component: RunsPanel },
@@ -32,6 +35,7 @@ const PANEL_ROUTES: { path: string; panel: PanelId; Component: React.ComponentTy
   { path: 'scheduler', panel: 'scheduler', Component: SchedulerPanel },
   { path: 'skills', panel: 'skills', Component: SkillsPanel },
   { path: 'console', panel: 'console', Component: ConsolePanel },
+  { path: 'redis', panel: 'redis', Component: RedisPanel },
   { path: 'news', panel: 'news', Component: NewsPanel },
   { path: 'stocks', panel: 'stocks', Component: StocksPanel },
   { path: 'learn', panel: 'learn', Component: LearnPanel },
@@ -87,9 +91,12 @@ function PanelWrapper({
 
 export default function App() {
   return (
-    <div className="h-full">
-      <AppContent />
-    </div>
+    <SettingsProvider>
+      <div className="h-full">
+        <AppContent />
+        <SettingsModal />
+      </div>
+    </SettingsProvider>
   )
 }
 

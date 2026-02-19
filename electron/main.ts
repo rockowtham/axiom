@@ -1,10 +1,11 @@
-import { app, BrowserWindow, ipcMain } from 'electron'
+import { app, BrowserWindow, ipcMain, session } from 'electron'
 import path from 'path'
 import fs from 'fs'
 import { registerFileSystemHandlers } from './ipc/fileSystem'
 import { registerRagIndexHandlers } from './ipc/ragIndex'
 import { registerOllamaHandlers } from './ipc/ollama'
 import { registerPythonBridgeHandlers } from './ipc/pythonBridge'
+import { registerRedisHandlers } from './ipc/redisClient'
 
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged
 
@@ -44,14 +45,34 @@ function createWindow(): void {
   ipcMain.on('window:minimize', () => win.minimize())
   ipcMain.on('window:maximize', () => (win.isMaximized() ? win.unmaximize() : win.maximize()))
   ipcMain.on('window:close', () => win.close())
+}
 
+function registerIpcHandlers(): void {
   registerFileSystemHandlers()
   registerRagIndexHandlers()
   registerOllamaHandlers()
   registerPythonBridgeHandlers()
+  registerRedisHandlers()
 }
 
-app.whenReady().then(createWindow)
+app.whenReady().then(() => {
+  registerIpcHandlers()
+
+  session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
+    const scriptSrc = isDev
+      ? "'self' 'unsafe-eval' 'unsafe-inline' blob:"
+      : "'self' 'unsafe-eval' blob:"
+    callback({
+      responseHeaders: {
+        ...details.responseHeaders,
+        'Content-Security-Policy': [
+          `default-src 'self'; script-src ${scriptSrc}; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:;`,
+        ],
+      },
+    })
+  })
+  createWindow()
+})
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit()
