@@ -60,13 +60,13 @@ app.whenReady().then(() => {
 
   session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
     const scriptSrc = isDev
-      ? "'self' 'unsafe-eval' 'unsafe-inline' blob:"
+      ? "'self' 'unsafe-eval' 'unsafe-inline' blob: https://cdn.jsdelivr.net"
       : "'self' 'unsafe-eval' blob:"
     callback({
       responseHeaders: {
         ...details.responseHeaders,
         'Content-Security-Policy': [
-          `default-src 'self'; script-src ${scriptSrc}; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:;`,
+          `default-src 'self'; script-src ${scriptSrc}; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net;`,
         ],
       },
     })
